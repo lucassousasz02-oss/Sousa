@@ -1,0 +1,18 @@
+# Configuração para Railway
+[build]
+builder = "NIXPACKS"
+
+[build.env]
+NODE_ENV = "production"
+
+[[build.commands]]
+cmd = "npm install"
+
+[[build.commands]]
+cmd = "npm run build"
+
+[deploy]
+startCommand = "npm start"
+
+[deploy.healthcheck]
+path = "/"

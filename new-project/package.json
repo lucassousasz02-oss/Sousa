@@ -1,0 +1,22 @@
+{
+  "name": "video-saas-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "backend": "cd backend && npm run start:dev",
+    "frontend": "cd frontend && npm run dev",
+    "renderer": "cd python-renderer && python -m uvicorn src.main:app --reload",
+    "setup": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "deploy": "node scripts/deploy.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

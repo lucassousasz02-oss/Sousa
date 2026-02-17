@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Clip {
+  id                     String      @id @default(uuid())
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+  status                 String      @default("processing")
+  videoUrl               String?
+  tiktokUrl              String?
+  kwaiUrl                String?
+  impressionsConfirmed   Int         @default(0)
+  totalRevenueConfirmed  Float       @default(0)
+  ecpmReal               Float       @default(0)
+  fraudScore             Float       @default(0)
+  statusPublicacao       String      @default("pending")
+  renderData             Json?
+  metadata               Json?
+  adEvents               AdEvent[]
+  
+  @@index([createdAt])
+  @@index([status])
+}
+
+model AdEvent {
+  id              String   @id @default(uuid())
+  clipId          String
+  clip            Clip     @relation(fields: [clipId], references: [id], onDelete: Cascade)
+  network         String
+  impressionId    String   @unique
+  revenue         Float
+  country         String?
+  device          String?
+  timestamp       DateTime @default(now())
+  validated       Boolean  @default(false)
+  ipAddress       String?
+  userAgent       String?
+  fingerprint     String?
+  fraudCheckData  Json?
+  
+  @@index([clipId])
+  @@index([network])
+  @@index([validated])
+  @@index([timestamp])
+}
+
+model Withdrawal {
+  id                  String   @id @default(uuid())
+  requestedAt         DateTime @default(now())
+  amount              Float
+  pixKey              String
+  pixKeyType          String
+  status              String   @default("pending")
+  paidAt              DateTime?
+  transactionIdReal   String?  @unique
+  gatewayResponse     Json?
+  webhookData         Json?
+  failureReason       String?
+  
+  @@index([status])
+  @@index([requestedAt])
+}
+
+model AdminMetrics {
+  id                    String   @id @default(uuid())
+  updatedAt             DateTime @updatedAt
+  totalClips            Int      @default(0)
+  totalRevenueReal      Float    @default(0)
+  availableBalanceReal  Float    @default(0)
+  totalWithdrawnReal    Float    @default(0)
+  avgRevenuePerClip     Float    @default(0)
+  avgEcpm               Float    @default(0)
+  totalImpressionsValid Int      @default(0)
+  totalImpressionsFraud Int      @default(0)
+}
+
+model SocialPlatformToken {
+  id            String   @id @default(uuid())
+  platform      String   @unique
+  accessToken   String
+  refreshToken  String?
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model FraudLog {
+  id              String   @id @default(uuid())
+  timestamp       DateTime @default(now())
+  type            String
+  severity        String
+  ipAddress       String?
+  fingerprint     String?
+  reason          String
+  data            Json?
+  blocked         Boolean  @default(false)
+  
+  @@index([timestamp])
+  @@index([type])
+  @@index([blocked])
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  timestamp   DateTime @default(now())
+  action      String
+  entity      String
+  entityId    String?
+  userId      String?
+  data        Json
+  ipAddress   String?
+  
+  @@index([timestamp])
+  @@index([action])
+  @@index([entity])
+}

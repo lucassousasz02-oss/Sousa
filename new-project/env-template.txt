@@ -1,0 +1,49 @@
+# Database
+DATABASE_URL=postgresql://user:password@localhost:5432/video_saas_prod
+REDIS_URL=redis://localhost:6379
+
+# AWS
+AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=your_aws_access_key
+AWS_SECRET_ACCESS_KEY=your_aws_secret_key
+S3_BUCKET=video-saas-clips
+CLOUDFRONT_DOMAIN=your-cloudfront-domain.cloudfront.net
+
+# Ad Networks
+GOOGLE_AD_MANAGER_NETWORK_ID=your_network_id
+GOOGLE_AD_MANAGER_CLIENT_EMAIL=your_service_account@project.iam.gserviceaccount.com
+GOOGLE_AD_MANAGER_PRIVATE_KEY=your_private_key
+META_AUDIENCE_NETWORK_APP_ID=your_app_id
+META_AUDIENCE_NETWORK_SECRET=your_secret
+
+# Social Platforms
+TIKTOK_CLIENT_KEY=your_tiktok_client_key
+TIKTOK_CLIENT_SECRET=your_tiktok_client_secret
+TIKTOK_REDIRECT_URI=https://yourdomain.com/api/auth/tiktok/callback
+KWAI_CLIENT_ID=your_kwai_client_id
+KWAI_CLIENT_SECRET=your_kwai_client_secret
+KWAI_REDIRECT_URI=https://yourdomain.com/api/auth/kwai/callback
+
+# Payment Gateway (PIX)
+PAGARME_API_KEY=your_pagarme_api_key
+PAGARME_ENCRYPTION_KEY=your_encryption_key
+PAGARME_WEBHOOK_SECRET=your_webhook_secret
+
+# Application
+NODE_ENV=production
+PORT=3000
+JWT_SECRET=your_jwt_secret_min_32_chars
+ADMIN_EMAIL=admin@yourdomain.com
+ADMIN_PASSWORD=your_secure_password
+
+# Python Renderer
+RENDERER_SERVICE_URL=http://localhost:8000
+RENDERER_API_KEY=your_renderer_api_key
+
+# Fraud Detection
+IPQUALITYSCORE_API_KEY=your_ipqs_api_key
+FINGERPRINT_SECRET=your_fingerprint_secret
+
+# Monitoring
+SENTRY_DSN=your_sentry_dsn
+LOG_LEVEL=info

@@ -1,0 +1,23 @@
+# Configuração para Railway
+[build]
+builder = "NIXPACKS"
+
+[build.env]
+NODE_ENV = "production"
+
+[[build.commands]]
+cmd = "npm install"
+
+[[build.commands]]
+cmd = "npx prisma generate"
+
+[[build.commands]]
+cmd = "npm run build"
+
+[deploy]
+startCommand = "npm run start:prod"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+
+[deploy.healthcheck]
+path = "/health"

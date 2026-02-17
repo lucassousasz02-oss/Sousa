@@ -1,0 +1,47 @@
+{
+  "name": "video-saas-platform",
+  "description": "Plataforma SaaS de geração automatizada de vídeos com monetização real",
+  "repository": "https://github.com/SEU_USUARIO/video-saas-platform",
+  "logo": "https://raw.githubusercontent.com/SEU_USUARIO/video-saas-platform/main/logo.png",
+  "keywords": [
+    "video",
+    "saas",
+    "monetization",
+    "tiktok",
+    "nodejs",
+    "nextjs"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "addons": [
+    {
+      "plan": "heroku-postgresql:mini"
+    },
+    {
+      "plan": "heroku-redis:mini"
+    }
+  ],
+  "env": {
+    "NODE_ENV": {
+      "value": "production"
+    },
+    "JWT_SECRET": {
+      "generator": "secret"
+    },
+    "ADMIN_EMAIL": {
+      "value": "admin@example.com"
+    }
+  },
+  "scripts": {
+    "postdeploy": "cd backend && npx prisma migrate deploy && node ../scripts/seed.js"
+  }
+}
